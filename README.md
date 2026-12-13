@@ -76,6 +76,13 @@ Firefox (140+) and Safari. Plain JavaScript, nothing leaves the browser.
 
 - Click the toolbar icon (Alt+Shift+M) and tick the modes. The choice is kept in the browser's
   synced storage and applies to every open tab at once.
+- **On/Off and sites**: the switch at the top of the popup (Alt+Shift+O) turns the modes off on
+  every site and keeps your ticked modes for when it is on again. The button under it shows the
+  current site and turns the modes off or on there (Alt+Shift+S). "Site list" in the popup edits
+  the list, one site per line; a site also covers its subdomains (`example.com` covers
+  `news.example.com`). The modes run everywhere except on the listed sites, or, with "Only on
+  listed sites" ticked, only on them: the same list, its meaning flipped. Synced storage fits
+  about 400 sites. The reader view ignores the switch and the list.
 - **Reader view**: "Read this page" in the popup, Alt+Shift+R, or right-click → "Read selection /
   page with Reading Modes". It opens the selection, or the page's main article (found with Mozilla
   Readability), in a tab styled by `media/modes.css`, the stylesheet of the VS Code reader panel:
@@ -108,8 +115,7 @@ Build and load:
   app, then enable the extension in Safari → Settings → Extensions.
 
 Limits: pages can override styles in ways no extension can predict, so an odd layout is possible
-with dyslexia mode on. Modes are global, not per site: untick one while on such a page, or use the
-reader view there. Browser pages
+with dyslexia mode on. Turn the modes off for such a site with the site button (Alt+Shift+S), or use the reader view there. Browser pages
 (`chrome://`, the extension stores) and some PDFs cannot be read or restyled. A page with a strict
 style policy can block the reading font; the text then falls back to Verdana. The reader keeps the
 20 newest documents until the browser closes.

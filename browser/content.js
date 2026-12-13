@@ -87,9 +87,47 @@
     }
   }
 
+  // Same as parseModes, normalizeHost, parseSites and appliesTo in modes.js.
   const parse = (v) => (Array.isArray(v) ? MODES.filter((m) => v.includes(m)) : []);
-  ext.storage.sync.get("modes").then(({ modes }) => apply(parse(modes)), (e) => console.error("Reading Modes:", e));
+  function normalizeHost(input) {
+    let host = String(input).trim().toLowerCase();
+    if (host.includes("://")) {
+      try {
+        host = new URL(host).hostname;
+      } catch {
+        return "";
+      }
+    }
+    return host.replace(/\.$/, "").replace(/^www\./, "");
+  }
+  function parseSites(v) {
+    const list = Array.isArray(v?.list) ? v.list.filter((s) => typeof s === "string").map(normalizeHost).filter(Boolean) : [];
+    return { apply: v?.apply === "listed" ? "listed" : "all", list: [...new Set(list)] };
+  }
+  const appliesTo = (host, sites) =>
+    sites.list.some((s) => host === s || host.endsWith(`.${s}`)) === (sites.apply === "listed");
+
+  // A frame follows the page it is in where the browser tells it its top page
+  // (ancestorOrigins); otherwise a frame goes by its own host.
+  const ancestors = top ? null : location.ancestorOrigins;
+  const host = normalizeHost(ancestors?.length ? ancestors[ancestors.length - 1] : location.hostname);
+
+  let modes = [];
+  let enabled = true;
+  let sites = parseSites(undefined);
+  const update = () => apply(enabled && appliesTo(host, sites) ? modes : []);
+
+  ext.storage.sync.get(["modes", "enabled", "sites"]).then((v) => {
+    modes = parse(v.modes);
+    enabled = v.enabled !== false;
+    sites = parseSites(v.sites);
+    update();
+  }, (e) => console.error("Reading Modes:", e));
   ext.storage.onChanged.addListener((changes, area) => {
-    if (area === "sync" && changes.modes) apply(parse(changes.modes.newValue));
+    if (area !== "sync" || !(changes.modes || changes.enabled || changes.sites)) return;
+    if (changes.modes) modes = parse(changes.modes.newValue);
+    if (changes.enabled) enabled = changes.enabled.newValue !== false;
+    if (changes.sites) sites = parseSites(changes.sites.newValue);
+    update();
   });
 })();

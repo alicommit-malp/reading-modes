@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Reading Modes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dyslexia, autism and ADHD reading modes for web pages, and a reader view that uses them.",
   "minimum_chrome_version": "121",
   "icons": {
@@ -68,6 +68,18 @@
         "default": "Alt+Shift+R"
       },
       "description": "Open the selection, or the page, in the reader"
+    },
+    "toggle-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Turn the modes on or off for the current site"
+    },
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Turn Reading Modes on or off everywhere"
     }
   },
   "browser_specific_settings": {

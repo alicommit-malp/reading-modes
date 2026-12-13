@@ -5,23 +5,56 @@
   <style>
     :root { color-scheme: light dark; }
     body { width: 300px; margin: 0; padding: 12px 14px; font: 13px/1.45 system-ui, sans-serif; }
-    h1 { font-size: 15px; margin: 0 0 10px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; }
+    h1 { font-size: 15px; margin: 0; }
     label { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
     label input { margin-top: 3px; }
     label b { display: block; }
     label span { opacity: .75; }
+    header label { align-items: center; padding: 0; font-weight: 600; }
+    header label input { margin: 0; }
     button:disabled { opacity: .5; cursor: default; }
     button { width: 100%; margin-top: 10px; padding: 7px; font: inherit; cursor: pointer;
       background: #3d5a80; color: #fff; border: 0; border-radius: 4px; }
+    button.secondary { background: transparent; color: inherit; border: 1px solid currentColor; }
+    button.link { width: auto; margin: 8px 0 0; padding: 0; background: none; color: inherit; text-decoration: underline; }
+    #site { margin-top: 0; text-align: left; }
+    #site b, #site span { display: block; }
+    #site span { font-size: 12px; opacity: .8; }
+    #site.off { background: transparent; color: inherit; border: 1px solid currentColor; }
+    textarea { box-sizing: border-box; width: 100%; height: 160px; margin-top: 6px; font: 12px/1.4 ui-monospace, monospace; }
     p { margin: 8px 0 0; opacity: .7; font-size: 12px; }
+    p.alert { color: #c0392b; opacity: 1; }
+    p:empty { display: none; }
+    [hidden] { display: none !important; }
   </style>
   <script type="module" src="popup.js"></script>
 </head>
 <body>
-  <h1>Reading Modes</h1>
-  <div id="modes"></div>
-  <button id="read">Read this page</button>
-  <p id="error" role="alert" style="color:#c0392b;opacity:1"></p>
-  <p>Alt+Shift+R reads the selection, or the page when nothing is selected.</p>
+  <header>
+    <h1>Reading Modes</h1>
+    <label><input type="checkbox" id="enabled" role="switch"> On</label>
+  </header>
+  <button id="site"><b id="site-host"></b><span id="site-state"></span></button>
+  <p id="off-note"></p>
+  <p id="error" class="alert" role="alert"></p>
+
+  <section id="main-view">
+    <div id="modes"></div>
+    <button id="read">Read this page</button>
+    <p>Alt+Shift+R reads the selection, or the page when nothing is selected.
+      Alt+Shift+S turns the modes on or off for this site, Alt+Shift+O everywhere.</p>
+    <button id="open-list" class="link">Site list</button>
+  </section>
+
+  <section id="list-view" hidden>
+    <label><input type="checkbox" id="only-listed">
+      <div><b>Only on listed sites</b><span id="list-meaning"></span></div></label>
+    <textarea id="list" spellcheck="false" aria-label="Sites, one per line" placeholder="example.com"></textarea>
+    <p>One site per line. A site also covers its subdomains.</p>
+    <button id="save-list">Save list</button>
+    <p id="list-status" role="status"></p>
+    <button id="close-list" class="link">Back</button>
+  </section>
 </body>
 </html>
