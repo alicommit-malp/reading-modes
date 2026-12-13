@@ -2,6 +2,8 @@
 
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/alialp.reading-modes?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
 [![Installs](https://img.shields.io/visual-studio-marketplace/i/alialp.reading-modes)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kmliblnpnencpflmnbgbdnmckgcmllhj?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/reading-modes/kmliblnpnencpflmnbgbdnmckgcmllhj)
+[![Firefox Add-ons](https://img.shields.io/amo/v/reading-modes?label=Firefox%20Add-ons)](https://addons.mozilla.org/firefox/addon/reading-modes/)
 
 **[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)**, or run `code --install-extension alialp.reading-modes`.
 
@@ -73,6 +75,8 @@ Not everything here is equally well supported. In short:
 
 `browser/` holds the same three modes as one Manifest V3 extension for Chrome and Edge (121+),
 Firefox (140+) and Safari. Plain JavaScript, nothing leaves the browser.
+
+Install from the **[Chrome Web Store](https://chromewebstore.google.com/detail/reading-modes/kmliblnpnencpflmnbgbdnmckgcmllhj)** (also Edge) or **[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/reading-modes/)**.
 
 - Click the toolbar icon (Alt+Shift+M) and tick the modes. The choice is kept in the browser's
   synced storage and applies to every open tab at once.
