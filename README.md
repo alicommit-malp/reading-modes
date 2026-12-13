@@ -1,4 +1,4 @@
-# Reading Modes for VS Code
+# Reading Modes
 
 [![VS Code Marketplace](https://vsmarketplacebadges.dev/version/alialp.reading-modes.svg?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
 [![Installs](https://vsmarketplacebadges.dev/installs-short/alialp.reading-modes.svg)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
