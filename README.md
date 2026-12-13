@@ -1,7 +1,7 @@
 # Reading Modes for VS Code
 
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/alialp.reading-modes?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/alialp.reading-modes)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
+[![VS Code Marketplace](https://vsmarketplacebadges.dev/version/alialp.reading-modes.svg?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/alialp.reading-modes.svg)](https://marketplace.visualstudio.com/items?itemName=alialp.reading-modes)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kmliblnpnencpflmnbgbdnmckgcmllhj?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/reading-modes/kmliblnpnencpflmnbgbdnmckgcmllhj)
 [![Firefox Add-ons](https://img.shields.io/amo/v/reading-modes?label=Firefox%20Add-ons)](https://addons.mozilla.org/firefox/addon/reading-modes/)
 
